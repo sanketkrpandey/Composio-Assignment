@@ -1,15 +1,25 @@
-# composio-assignment
+# Composio Endpoint Validator Agent
 
-To install dependencies:
+An AI agent that validates API endpoint executability using Composio's proxyExecute().
 
+## What it does
+- Tests 16 Gmail + Google Calendar endpoints
+- Classifies each as: valid, invalid_endpoint, insufficient_scopes, or error
+- Resolves path parameter dependencies dynamically
+- Generates a report.json with full results
+
+## Results
+- 13/16 valid
+- 3 invalid (correctly identified fake endpoints)
+- 0 errors
+
+## Run it
 ```bash
-bun install
+cd endpoint-tester
+bun src/run.ts
 ```
 
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.11. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+## Stack
+- Bun runtime
+- TypeScript
+- Composio SDK (@composio/core)

@@ -74,3 +74,7 @@ The biggest risk is misclassifying a valid endpoint as invalid because the agent
 3. **Smarter body construction**: Use the field descriptions to infer better values (e.g. detect RFC 2822 format requirement from description)
 4. **Retry logic**: Retry on 5xx and timeout errors before classifying as error
 5. **Scope detection**: Parse the connected account's actual scopes from the OAuth token and report `available_scopes` accurately
+
+## Architecture Pattern Choice
+
+I chose a sequential single-agent architecture over a multi-agent pattern for simplicity and reliability within the time constraint. Each endpoint is treated as an independent test unit — the agent loops through all endpoints, runs list endpoints first to build a resolved ID cache, then tests detail endpoints using those cached IDs. A multi-agent pattern (one agent instance per endpoint running concurrently) would be faster at scale but adds complexity around shared state for the ID cache. The sequential approach avoids race conditions and is easier to debug — which matters more when correctness is the primary goal.
